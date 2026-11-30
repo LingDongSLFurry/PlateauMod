@@ -35,7 +35,7 @@ public class SnowLeopard extends Animal implements GeoEntity {
     Biome biome = level.getBiome(this.blockPosition()).value();
     //NoiseC
 
-    private static Animal prey;
+    private Animal prey;
     private static int stamina = 100;
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private static final EntityDataAccessor<Integer> DATA = SynchedEntityData.defineId(SnowLeopard.class, EntityDataSerializers.INT);
@@ -44,17 +44,17 @@ public class SnowLeopard extends Animal implements GeoEntity {
     }
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this,"controller",0,state -> {
+        controllers.add(new AnimationController<>(this,"controller",4,state -> {
             if (state.isMoving()){
                 Vec3 deltaMovement = this.getDeltaMovement();
-                double speed = deltaMovement.length()*20;
+                double speed = deltaMovement.horizontalDistance() * 20;
                 if (speed >= 2.5){
-                    return state.setAndContinue(RawAnimation.begin().thenLoop("animation.plateau.run2"));
+                    return state.setAndContinue(RawAnimation.begin().thenLoop("animation.snowleopard.run2"));
                 }else {
-                    return state.setAndContinue(RawAnimation.begin().thenLoop("animation.plateau.walk2"));
+                    return state.setAndContinue(RawAnimation.begin().thenLoop("animation.snowleopard.walk2"));
                 }
             }
-                return state.setAndContinue(RawAnimation.begin().thenLoop("animation.plateau.idle"));
+                return state.setAndContinue(RawAnimation.begin().thenLoop("animation.snowleopard.idle"));
             })
         );
     }

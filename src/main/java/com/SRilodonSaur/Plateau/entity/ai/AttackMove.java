@@ -36,8 +36,6 @@ public class AttackMove extends Goal {
             Iterator<Animal> iterator = elist.iterator();
             while(iterator.hasNext()){
                 System.out.println(iterator.next().getName());
-
-
             }
 
 
@@ -61,6 +59,16 @@ public class AttackMove extends Goal {
             cooltime--;
         }
         return false;
+    }
+    @Override
+    public boolean canContinueToUse(){
+        if(snowLeopard.itsPrey().isDeadOrDying()){
+            return false;
+        }
+        if(snowLeopard.distanceTo(snowLeopard.itsPrey()) <= 2.5){
+            return true;
+        }
+        return isMoveSuccess && !snowLeopard.getNavigation().isDone();
     }
     @Override
     public void start() {

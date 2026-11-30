@@ -42,7 +42,7 @@ public class SnowLeopardSensations {
                 Vec3 animalPos = animal.position();
                 Vec3 v = animalPos.subtract(snowleopardPos).normalize();
                 double cos = eye.dot(v);
-                if (cos <= 1 && cos >= 0.866) {//cos30 = 0.866
+                if (cos <= 1 && cos >= 0.5) {//cos60 = 0.866
                     return true;
                     }
                  }

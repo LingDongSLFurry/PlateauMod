@@ -1,6 +1,7 @@
 package com.SRilodonSaur.Plateau;
 
 
+import com.SRilodonSaur.Plateau.biome.PlateauBiome;
 import com.SRilodonSaur.Plateau.block.*;
 import com.SRilodonSaur.Plateau.command.TestCommand;
 import com.SRilodonSaur.Plateau.entity.SnowLeopard;
@@ -19,11 +20,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
+import terrablender.api.Regions;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(com.SRilodonSaur.Plateau.PlateauMod.MODID)
@@ -43,7 +46,7 @@ public class PlateauMod
     public static final RegistryObject<Block> PLATEAU_SOIL =BLOCKS.register("plateau_soil", PlateauSoil::new);
     public static final RegistryObject<Block> ROUGH_GRAVEL =BLOCKS.register("rough_gravel", RoughGravel::new);
     public static final RegistryObject<Block> SALT_CRUST =BLOCKS.register("salt_crust", SaltCrust::new);
-    public static final DeferredRegister<EntityType<?>> ENTITY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "plateau");
+    public static final DeferredRegister<EntityType<?>> ENTITY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "minecraft");
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     public static final RegistryObject<Item> SPAWN_ENTITY_TOOL = ITEMS.register("spawn_entity_tool", () -> new SpawnEntityTool(new Item.Properties()));
@@ -61,7 +64,7 @@ public class PlateauMod
 
     public static final RegistryObject<CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("tab", () -> CreativeModeTab.builder()
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .title(Component.translatable("itemGroup.plateau.tab"))
+            .title(Component.translatable("itemGroup.minecraft.tab"))
             .icon(() -> GLACIER_ICE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(SPAWN_ENTITY_TOOL.get());
@@ -82,9 +85,10 @@ public class PlateauMod
                             .sized(1.0F, 1.0F)
                             .clientTrackingRange(8)
                             .updateInterval(1)
-                            .build(ResourceLocation.fromNamespaceAndPath("plateau", "plateau").toString()));
+                            .build(ResourceLocation.fromNamespaceAndPath("minecraft", "minecraft").toString()));
     public PlateauMod(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+        modEventBus.addListener((FMLCommonSetupEvent event) -> {event.enqueueWork(() -> Regions.register(new PlateauBiome()));});
         modEventBus.register(ITEMS);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);

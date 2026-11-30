@@ -14,7 +14,7 @@ public class TestCommand {
     @SubscribeEvent
     public void registerCommand(RegisterCommandsEvent event){
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
-        dispatcher.register(Commands.literal("plateau").then(Commands.literal("climate").executes(
+        dispatcher.register(Commands.literal("minecraft").then(Commands.literal("climate").executes(
                 context -> {
                     Climate.Sampler sampler = ClimateCache.getSampler();
                     if (ClimateCache.getSampler() != null) {
