@@ -1,7 +1,7 @@
 package com.SRilodonSaur.Plateau;
 
 
-import com.SRilodonSaur.Plateau.biome.PlateauBiome;
+import com.SRilodonSaur.Plateau.biome.PlateauRegion;
 import com.SRilodonSaur.Plateau.block.*;
 import com.SRilodonSaur.Plateau.command.TestCommand;
 import com.SRilodonSaur.Plateau.entity.SnowLeopard;
@@ -88,7 +88,7 @@ public class PlateauMod
                             .build(ResourceLocation.fromNamespaceAndPath("minecraft", "minecraft").toString()));
     public PlateauMod(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
-        modEventBus.addListener((FMLCommonSetupEvent event) -> {event.enqueueWork(() -> Regions.register(new PlateauBiome()));});
+        modEventBus.addListener((FMLCommonSetupEvent event) -> {event.enqueueWork(() -> Regions.register(new PlateauRegion()));});
         modEventBus.register(ITEMS);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
