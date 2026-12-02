@@ -22,7 +22,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 public final class PlateauRegion extends Region {
-    private static final ResourceKey<Biome> PLATEAU = ResourceKey.create(
+    public static final ResourceKey<Biome> PLATEAU = ResourceKey.create(
             Registries.BIOME,
             ResourceLocation.fromNamespaceAndPath(PlateauMod.MODID, "plateau"));
 
@@ -37,6 +37,7 @@ public final class PlateauRegion extends Region {
                           Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
         addModifiedVanillaOverworldBiomes(mapper, builder -> {
             builder.replaceBiome(Biomes.SNOWY_PLAINS, PLATEAU);
+            builder.replaceBiome(Biomes.FROZEN_RIVER, PLATEAU);
         });
     }
     private static boolean canPlace(int x, int y, int z, Climate.Sampler sampler, IExtendedParameterList<Holder<Biome>> terraBlenderList,int limit){
@@ -79,7 +80,7 @@ public final class PlateauRegion extends Region {
                 }
             }
         }
-        if(cache.size() + points.size() > 40_000){
+        if(cache.size() + points.size() > 40000){
                       cache.clear();
                    }
                 for (BlockPos bp : points){
@@ -93,6 +94,9 @@ public final class PlateauRegion extends Region {
         var terraBlenderList = (IExtendedParameterList<Holder<Biome>>) biomeList;
         var climate = sampler.sample(x, y, z);
         var biome = terraBlenderList.findValuePositional(climate, x, y, z);
+
+
+
         if (!biome.is(PLATEAU)) {
             return biome;
         }

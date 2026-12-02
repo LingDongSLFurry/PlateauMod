@@ -3,6 +3,6 @@
   "package": "com.SRilodonSaur.Plateau.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "minecraft.refmap.json",
-  "mixins": ["RandomStateMixin", "WhenMCSearchBiome"],
+  "mixins": ["RandomStateMixin", "WhenMCSearchBiome", "WhenMCBuildSurface"],
   "minVersion": "0.8"
 }
