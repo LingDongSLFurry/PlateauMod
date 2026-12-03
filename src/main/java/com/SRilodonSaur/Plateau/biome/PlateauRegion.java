@@ -3,16 +3,16 @@ package com.SRilodonSaur.Plateau.biome;
 
 import com.SRilodonSaur.Plateau.PlateauMod;
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
+import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.server.ServerLifecycleHooks;
 import terrablender.api.Region;
 import terrablender.api.RegionType;
 import terrablender.worldgen.IExtendedParameterList;
@@ -30,15 +30,12 @@ public final class PlateauRegion extends Region {
 
     public PlateauRegion() {
         super(ResourceLocation.fromNamespaceAndPath(PlateauMod.MODID, "overworld"),
-                RegionType.OVERWORLD, 8);
+                RegionType.OVERWORLD, 0);
     }
     @Override
     public void addBiomes(Registry<Biome> registry,
                           Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> mapper) {
-        addModifiedVanillaOverworldBiomes(mapper, builder -> {
-            builder.replaceBiome(Biomes.SNOWY_PLAINS, PLATEAU);
-            builder.replaceBiome(Biomes.FROZEN_RIVER, PLATEAU);
-        });
+        addBiome(mapper, Climate.parameters(0,0,0,0,0,0,0),PLATEAU);
     }
     private static boolean canPlace(int x, int y, int z, Climate.Sampler sampler, IExtendedParameterList<Holder<Biome>> terraBlenderList,int limit){
 
@@ -65,7 +62,7 @@ public final class PlateauRegion extends Region {
             }
             var climate = sampler.sample(bp.getX(),y, bp.getZ());
             var biome = terraBlenderList.findValuePositional(climate,bp.getX(),y,bp.getZ());
-            if(!(biome.is(PLATEAU) || biome.is(Biomes.FROZEN_RIVER))){
+            if(!isCandidate(bp.getX(),bp.getZ(),sampler)){
                 continue;
             }
             points.add(bp);
@@ -89,21 +86,26 @@ public final class PlateauRegion extends Region {
                 return enough;
     }
 
-    public static Holder<Biome> biomeFilter(int x, int y, int z, Climate.Sampler sampler, Climate.ParameterList<Holder<Biome>> biomeList) {
+    public static Holder<Biome> biomeFilter(int x, int y, int z, Climate.Sampler sampler, Climate.ParameterList<Holder<Biome>> biomeList){
         //@SuppressWarnings("unchecked")
         var terraBlenderList = (IExtendedParameterList<Holder<Biome>>) biomeList;
         var climate = sampler.sample(x, y, z);
         var biome = terraBlenderList.findValuePositional(climate, x, y, z);
 
-
-
-        if (!biome.is(PLATEAU)) {
-            return biome;
+        var server = ServerLifecycleHooks.getCurrentServer();
+        if(isCandidate(x,z,sampler)){
+            if (!biome.is(PLATEAU)&&canPlace(x, y, z, sampler, terraBlenderList, 1000)&&!biome.is(Tags.Biomes.IS_UNDERGROUND)){
+                return server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(PLATEAU);
+            }
         }
-        if (canPlace(x, y, z, sampler, terraBlenderList,1000)) {
-            return biome;
-        }
-        return biomeList.findValue(climate);
+        return biome;
+    }
+    private static boolean isCandidate(int x,int z,Climate.Sampler sampler){
+        var landPos = new DensityFunction.SinglePointContext(QuartPos.toBlock(x),0,QuartPos.toBlock(z));
+        if (sampler.continentalness().compute(landPos) <= -0.11) return false;
+
+        var noisePos = new DensityFunction.SinglePointContext(x + 100000,0,z - 100000);
+        return sampler.erosion().compute(noisePos) > 0.25;
     }
 
 
