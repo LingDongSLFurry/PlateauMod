@@ -8,6 +8,8 @@
   "block.plateau.plateau_soil": "Plateau Soil",
   "block.plateau.rough_gravel": "Rough Gravel",
   "block.plateau.salt_crust": "Salt Crust",
+  "block.plateau.artemisia": "Tibetan Wormwood",
+  "block.plateau.tall_artemisia": "Tall Tibetan Wormwood",
   "item.plateau.spawn_entity_tool": "Spawn Entity Tool",
   "itemGroup.plateau.tab": "Plateau"
 }

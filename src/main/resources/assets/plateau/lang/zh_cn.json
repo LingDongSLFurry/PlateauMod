@@ -8,6 +8,8 @@
   "block.plateau.plateau_soil": "高原荒漠土",
   "block.plateau.rough_gravel": "粗砂砾",
   "block.plateau.salt_crust": "盐壳",
+  "block.plateau.artemisia": "藏沙蒿",
+  "block.plateau.tall_artemisia": "高丛藏沙蒿",
   "item.plateau.spawn_entity_tool": "测试用生成实体工具",
   "itemGroup.plateau.tab": "高原生态"
 }

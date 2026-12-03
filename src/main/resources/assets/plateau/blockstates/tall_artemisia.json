@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "plateau:block/tall_artemisia_lower"
+    },
+    "half=upper": {
+      "model": "plateau:block/tall_artemisia_upper"
+    }
+  }
+}

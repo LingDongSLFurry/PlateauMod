@@ -8,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraftforge.common.Tags;
@@ -60,8 +59,8 @@ public final class PlateauRegion extends Region {
                 enough = result;
                 break;
             }
-            var climate = sampler.sample(bp.getX(),y, bp.getZ());
-            var biome = terraBlenderList.findValuePositional(climate,bp.getX(),y,bp.getZ());
+//            var climate = sampler.sample(bp.getX(),y, bp.getZ());
+//            var biome = terraBlenderList.findValuePositional(climate,bp.getX(),y,bp.getZ());
             if(!isCandidate(bp.getX(),bp.getZ(),sampler)){
                 continue;
             }

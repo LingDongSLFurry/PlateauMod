@@ -6,6 +6,8 @@ import com.SRilodonSaur.Plateau.block.*;
 import com.SRilodonSaur.Plateau.command.TestCommand;
 import com.SRilodonSaur.Plateau.entity.SnowLeopard;
 import com.SRilodonSaur.Plateau.item.SpawnEntityTool;
+import com.SRilodonSaur.Plateau.plant.Artemisia;
+import com.SRilodonSaur.Plateau.plant.TallArtemisia;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -46,6 +48,13 @@ public class PlateauMod
     public static final RegistryObject<Block> PLATEAU_SOIL =BLOCKS.register("plateau_soil", PlateauSoil::new);
     public static final RegistryObject<Block> ROUGH_GRAVEL =BLOCKS.register("rough_gravel", RoughGravel::new);
     public static final RegistryObject<Block> SALT_CRUST =BLOCKS.register("salt_crust", SaltCrust::new);
+    //plant
+    public static final RegistryObject<Block> ARTEMISIA = BLOCKS.register("artemisia", Artemisia::new);
+    public static final RegistryObject<Block> TLL_ARTEMISIA = BLOCKS.register("tall_artemisia", TallArtemisia::new);
+    //plant item
+    public static final RegistryObject<Item> ARTEMISIA_ITEM = ITEMS.register("artemisia",() -> new BlockItem(ARTEMISIA.get(), new Item.Properties()));
+    //public static final RegistryObject<Item> TALL_ARTEMISIA_ITEM = ITEMS.register("tall_artemisia", () -> new BlockItem(ARTEMISIA.get(), new Item.Properties()));
+
     public static final DeferredRegister<EntityType<?>> ENTITY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "minecraft");
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
@@ -77,6 +86,7 @@ public class PlateauMod
                 output.accept(PLATEAU_SOIL_ITEM.get());
                 output.accept(ROUGH_GRAVEL_ITEM.get());
                 output.accept(SALT_CRUST_ITEM.get());
+                output.accept(ARTEMISIA.get());
                 // Add the example item to the tab. For your own tabs, this method is preferred over the event
             }).build());
     public static final RegistryObject<EntityType<SnowLeopard>> SNOWLEOPARD =
