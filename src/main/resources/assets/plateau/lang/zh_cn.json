@@ -9,7 +9,11 @@
   "block.plateau.rough_gravel": "粗砂砾",
   "block.plateau.salt_crust": "盐壳",
   "block.plateau.artemisia": "藏沙蒿",
+  "block.plateau.fir_leaves": "冷杉树叶",
+  "block.plateau.fir_log": "冷杉原木",
+  "block.plateau.fir_sapling": "冷杉树苗",
   "block.plateau.tall_artemisia": "高丛藏沙蒿",
   "item.plateau.spawn_entity_tool": "测试用生成实体工具",
+  "biome.plateau.fir_forest": "冷杉林",
   "itemGroup.plateau.tab": "高原生态"
 }

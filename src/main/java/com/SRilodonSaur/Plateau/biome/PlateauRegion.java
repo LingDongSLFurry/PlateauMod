@@ -94,6 +94,9 @@ public final class PlateauRegion extends Region {
         var server = ServerLifecycleHooks.getCurrentServer();
         if(isCandidate(x,z,sampler)){
             if (!biome.is(PLATEAU)&&canPlace(x, y, z, sampler, terraBlenderList, 1000)&&!biome.is(Tags.Biomes.IS_UNDERGROUND)){
+                if (isFirForest(x,z,sampler)){
+                 return server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(PlateauFirForestRegion.FIR_FOREST);
+                }
                 return server.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(PLATEAU);
             }
         }
@@ -106,6 +109,10 @@ public final class PlateauRegion extends Region {
         var noisePos = new DensityFunction.SinglePointContext(x + 100000,0,z - 100000);
         return sampler.erosion().compute(noisePos) > 0.25;
     }
-
-
+    private static boolean isFirForest(int x,int z,Climate.Sampler sampler) {
+        int bx = QuartPos.toBlock(x);
+        int bz = QuartPos.toBlock(z);
+        var pos = new DensityFunction.SinglePointContext(bx*2 + 24000,0,bz*2 - 36000);
+        return sampler.humidity().compute(pos) > 0.20;
+    }
 }

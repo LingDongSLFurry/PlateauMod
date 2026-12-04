@@ -1,12 +1,14 @@
 package com.SRilodonSaur.Plateau;
 
 
+import com.SRilodonSaur.Plateau.biome.PlateauFirForestRegion;
 import com.SRilodonSaur.Plateau.biome.PlateauRegion;
 import com.SRilodonSaur.Plateau.block.*;
 import com.SRilodonSaur.Plateau.command.TestCommand;
 import com.SRilodonSaur.Plateau.entity.SnowLeopard;
 import com.SRilodonSaur.Plateau.item.SpawnEntityTool;
 import com.SRilodonSaur.Plateau.plant.Artemisia;
+import com.SRilodonSaur.Plateau.plant.FirSapling;
 import com.SRilodonSaur.Plateau.plant.TallArtemisia;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
@@ -54,6 +56,15 @@ public class PlateauMod
     //plant item
     public static final RegistryObject<Item> ARTEMISIA_ITEM = ITEMS.register("artemisia",() -> new BlockItem(ARTEMISIA.get(), new Item.Properties()));
     //public static final RegistryObject<Item> TALL_ARTEMISIA_ITEM = ITEMS.register("tall_artemisia", () -> new BlockItem(ARTEMISIA.get(), new Item.Properties()));
+    //tree
+    public static final RegistryObject<Block> FIR_LEAVES = BLOCKS.register("fir_leaves",FirLeaves::new);
+    public static final RegistryObject<Block> FIR_LOG = BLOCKS.register("fir_log",FirLog::new);
+    public static final RegistryObject<Block> FIR_SAPLING =BLOCKS.register("fir_sapling", FirSapling::new);
+    //tree item
+    public static final RegistryObject<Item> FIR_LEAVES_ITEM = ITEMS.register("fir_leaves",() -> new BlockItem(FIR_LEAVES.get(),new Item.Properties()));
+    public static final RegistryObject<Item> FIR_LOG_ITEM = ITEMS.register("fir_log",() -> new BlockItem(FIR_LOG.get(),new Item.Properties()));
+    public static final RegistryObject<Item> FIR_SAPLING_ITEM = ITEMS.register("fir_sapling",() -> new BlockItem(FIR_SAPLING.get(),new Item.Properties()));
+
 
     public static final DeferredRegister<EntityType<?>> ENTITY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "minecraft");
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
@@ -87,6 +98,9 @@ public class PlateauMod
                 output.accept(ROUGH_GRAVEL_ITEM.get());
                 output.accept(SALT_CRUST_ITEM.get());
                 output.accept(ARTEMISIA.get());
+                output.accept(FIR_LEAVES_ITEM.get());
+                output.accept(FIR_LOG_ITEM.get());
+                output.accept(FIR_SAPLING_ITEM.get());
                 // Add the example item to the tab. For your own tabs, this method is preferred over the event
             }).build());
     public static final RegistryObject<EntityType<SnowLeopard>> SNOWLEOPARD =
@@ -98,7 +112,11 @@ public class PlateauMod
                             .build(ResourceLocation.fromNamespaceAndPath("minecraft", "minecraft").toString()));
     public PlateauMod(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
-        modEventBus.addListener((FMLCommonSetupEvent event) -> {event.enqueueWork(() -> Regions.register(new PlateauRegion()));});
+        modEventBus.addListener((FMLCommonSetupEvent event) -> {event.enqueueWork(() ->
+                Regions.register(new PlateauRegion()));
+                Regions.register(new PlateauFirForestRegion());
+
+        });
         modEventBus.register(ITEMS);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
